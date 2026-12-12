@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Main Tumse Kitna Pyaar Karta Hoon</title>
+<meta name="claude:search" content="Interactive love-proof website in Hinglish with twelve small games: a love meter, a runaway Yes button, reasons hearts, a heartbeat tap, a clock, stars, a lie detector, a scale, a heart-catching game, memory match and gift boxes with coupons. Floating hearts and confetti throughout, ending in a letter. Soft pink paper look with sticker-style cards.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;600;700&family=Fraunces:wght@500;600&display=swap">
+<style>
+:root{--bg:#fff3ea;--card:#fffdfa;--fg:#2b1d1f;--pr:#e0485f;--pf:#fff;--bl:#ffd9de;--bu:#ffe9a8;--ni:#241a3a;--nf:#fdf3d0;--mu:#7d6b6e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1519;--card:#2b2025;--fg:#fbeee9;--pr:#f06279;--pf:#2b1d1f;--bl:#4a2a33;--bu:#5a4a22;--ni:#120d22;--nf:#fdf3d0;--mu:#c3adb0}}
+:root[data-theme="dark"]{--bg:#1d1519;--card:#2b2025;--fg:#fbeee9;--pr:#f06279;--pf:#2b1d1f;--bl:#4a2a33;--bu:#5a4a22;--ni:#120d22;--nf:#fdf3d0;--mu:#c3adb0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "DM Sans",system-ui,sans-serif;min-height:100vh}
+.w{max-width:680px;margin:0 auto;padding:28px 16px;display:flex;flex-direction:column;gap:22px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hand{font-family:Caveat,cursive}
+.logo{font:700 26px Caveat,cursive;color:var(--pr);cursor:pointer;background:none;border:0;padding:0}
+.hearts{display:flex;gap:3px;color:var(--pr);font-size:15px}.hearts i{font-style:normal;opacity:.3}.hearts i.on{opacity:1}
+.st{border:2px solid var(--fg);box-shadow:3px 3px 0 var(--fg);border-radius:16px;background:var(--card);color:var(--fg)}
+.card{padding:26px;border-radius:26px}
+button.st{font:600 16px "DM Sans",sans-serif;padding:11px 16px;text-align:left;cursor:pointer;transition:transform .1s,box-shadow .1s}
+button.st:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--fg)}
+button:disabled{cursor:default}
+.pill{border-radius:99px;background:var(--pr);color:var(--pf);font-weight:700}
+.tag{display:inline-block;transform:rotate(-2deg);background:var(--bu);color:#2b1d1f;border-radius:99px;padding:3px 12px;font:700 12px "DM Sans";letter-spacing:.12em;text-transform:uppercase}
+h1{font:600 clamp(32px,8vw,48px)/1.15 Fraunces,Georgia,serif;margin:14px 0 8px}
+.q{font-size:18px;opacity:.85;margin:0}.note{font:500 24px Caveat,cursive;color:var(--pr);margin:2px 0 0}
+.res{margin:22px 0 0;background:var(--bl);border-radius:16px;padding:12px 16px;font:500 23px/1.3 Caveat,cursive;animation:pop .4s}
+.grid{display:grid;gap:12px;list-style:none;padding:0;margin:0}.g3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cell{width:100%;min-height:110px;display:flex;align-items:center;justify-content:center;text-align:center!important;font:500 20px/1.2 Caveat,cursive!important}
+.on-b{background:var(--bl)!important}.bu{background:var(--bu)!important;color:#2b1d1f}
+.bar{height:40px;border-radius:99px;overflow:hidden;margin-top:18px;background:var(--bl)}
+.bar div{height:100%;display:flex;justify-content:flex-end;align-items:center;padding-right:12px;color:var(--pf);background:var(--pr);font-weight:700;transition:width .7s}
+.box{position:relative;height:200px;border:2px dashed var(--mu);border-radius:16px;margin-top:6px}
+.box button{position:absolute}
+.night{background:var(--ni);color:var(--nf);border-radius:16px}
+.ans{background:var(--bl);border-radius:12px;padding:6px 14px;font:500 21px Caveat,cursive;animation:pop .4s;list-style:none}
+.nx{display:flex;justify-content:flex-end;align-items:center;min-height:52px;font-size:14px;color:var(--mu)}
+.nx button{padding:12px 24px;font:700 16px "DM Sans"}
+.mut{font-size:14px;color:var(--mu)}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes tw{50%{opacity:.35}}
+.big{font-size:140px;line-height:1;display:block;color:var(--pr);animation:hb 1s infinite;-webkit-text-stroke:2px var(--fg)}
+.star{position:absolute;font-size:34px;line-height:1;background:none;border:0;cursor:pointer;color:var(--nf);animation:tw 2s infinite;padding:8px}
+.star.got{color:#ffd24a;animation:none}
+.letter p{font:500 22px/1.45 Caveat,cursive}
+.toggle{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:6px 12px!important;font-size:13px!important;z-index:9}
+.w{max-width:1100px;min-height:100vh;padding:28px 20px 70px;position:relative;z-index:1}
+.w>.card{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.card{padding:clamp(24px,5vw,56px)}.card>div{width:100%}
+h1{font-size:clamp(34px,6.5vw,68px)}.q{font-size:clamp(18px,2.2vw,24px)}.note{font-size:clamp(24px,3vw,32px)}
+.res{font-size:clamp(23px,2.6vw,30px)}.cell{min-height:150px;font-size:clamp(20px,2.4vw,26px)!important}
+.box{height:280px}.letter p{font-size:clamp(22px,2.6vw,30px)}.big{font-size:clamp(140px,22vw,220px)}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fl{position:absolute;bottom:-40px;animation:fl linear forwards;opacity:.5}
+@keyframes fl{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.cf{position:fixed;pointer-events:none;z-index:99;font-size:24px;animation:cf 1.4s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.gm{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}.gm button{aspect-ratio:1;font-size:clamp(28px,6vw,52px);text-align:center;padding:0}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<button class="st toggle" id="th" type="button">Dark / Light</button>
+<script>
+const P=[
+["Love Meter","Meter ko wahan set karo jitna tumhe lagta hai main tumse pyaar karta hoon.","Chalo na, jahan marzi slider khiskao. Koi judge nahi kar raha."],
+["Impossible Button","Kya main kabhi tumse pyaar karna band kar sakta hoon?","‘Haan’ dabake dikhao. Dare hai tumhe."],
+["Bahut Saare Reasons","Har dil kholo aur padho ki wo tum hi kyun ho.","Reasons aur bhi hain, bas page chhota pad gaya."],
+["Tum vs. Sab Kuch","Un cheezon pe tap karo jo tumhe lagta hai main tumse zyada chunta.","Soch samajh ke chunna. (Waise koi fayda nahi hoga.)"],
+["Heartbeat Test","Mere dil pe tap karo aur dekho tumhara naam sunke ye kya karta hai.","Normal heart rate: 72. Tumhare paas aate hi ye normal nahi rehta."],
+["Forever Clock","Mujhse pucho ki main kitne time tak pyaar karunga.","Puchte raho. Mere paas har baar naya jawab hai."],
+["Promises Ka Aasman","Saare taare pakdo. Har taara ek promise hai jo main nibhaunga.","Saat taare, saat promises. Aur baaki zindagi bhar ke."],
+["Lie Detector","Har statement test karo aur dekho machine kya bolti hai.","Hamare baare mein ye machine aaj tak galat nahi hui."],
+["Final Taraazu","Duniya ki saari cheezein dusri taraf rakh do.","Dekhte hain kaun zyada bhaari padta hai."],
+["Heart Catcher","Aasman se girte dil pakdo. Dus dil pakde, toh proof pura.","Tez haath chahiye. Ya bas pyaar."],
+["Yaadon Ki Jodi","Cards palto aur ek jaisi jodi milao.","Hum dono ki tarah, har cheez ki ek jodi hoti hai."],
+["Surprise Gift Box","Har dabba kholo aur dekho andar kya coupon hai.","Sab tumhare, expiry date kabhi nahi."]];
+const N=P.length;
+const C=["Ek free jaadu ki jhappi","Chai date, meri taraf se","Movie night, tumhari pasand ki","Ek din ke liye sirf tumhara order chalega","Ek ‘sorry’ jo kabhi expire nahi hoga","Ek lamba voice note, sirf tumhare liye"];
+const R=["Tumhari hasi meri poore din ki thakaan utaar deti hai.","Tumhe wo chhoti-chhoti baatein yaad rehti hain jo main bolke bhool jaata hoon.","Tum gussa bhi sabse cute tareeke se karti ho.","Tumhare saath kuch na karna bhi meri favourite plan hai.","Jin dino main khud pe yakeen nahi karta, tum karti ho.","Tumhara ‘good morning’ chai se bhi zyada kaam karta hai.","Tum kisi bhi jagah ko ghar jaisa bana deti ho.","Tum sabke saath kind ho, tab bhi jab koi dekh nahi raha.","Tum bas tum ho. Aur wahi hamesha kaafi tha.","Tumhari ‘kuch nahi hua’ wali awaaz main door se pehchaan leta hoon.","Tum meri bakwaas sunke bhi bore nahi hoti, ulta hans deti ho.","Tumhare saath future ka plan bhi darawna nahi lagta, exciting lagta hai."];
+const V=["Dopahar tak sona","Pizza ka last slice","India ka World Cup jeetna","Ek crore rupaye","Weekend ki poori chhutti","Garma-garam samose aur chai"];
+const F=["Kal tak? Usse zyada.","Jab tak hum buddhe ho jaayein aur tum meri blanket kheenchti raho? Usse zyada.","Jab tak aasman ke taare khatam na ho jaayein? Usse zyada.","Jab tak duniya chalti hai? Usse bhi zyada.","Agle janam tak? Haan, wahan bhi tumhe hi dhoondhunga.","Hamesha. Aur uske baad ek din extra, bas pakka karne ke liye."];
+const M=["Main hamesha sununga, tumhari lambi kahaniyaan bhi.","Mushkil dino mein bhi main tumhe hi chunuga.","Main tumhe kabhi naraaz hoke sone nahi dunga.","Bekaar jokes maarke bhi tumhe hasata rahunga.","Har cheez mein tumhara haath thaame rahunga.","Tumhare sapno ko main apne sapne jitna seriously lunga.","Jab duniya thaka degi, main tumhara ghar banunga."];
+const S=[["Main tumhare bina reh sakta hoon.",0],["Main tumse bas thoda sa pyaar karta hoon.",0],["Tum meri life ki sabse badi khushi ho.",1],["Kal se zyada main aaj tumse pyaar karta hoon.",1],["Mujhe tumhari yaad kabhi nahi aati.",0]];
+const W=["Saara paisa","Shohrat","India ki saari biryani","Poori duniya","Duniya ke saare gadgets","Har ek chhutti ka plan"];
+const L=["Tumne poocha tha ki main tumse kitna pyaar karta hoon. Maine barah chhote tests aur games se jawab dene ki koshish ki, par sach ye hai ki koi meter, clock ya taraazu use naap hi nahi sakta.","Main tumse un chhote pal mein pyaar karta hoon: jab tum hasti ho, jab tum neend mein hoti ho, jab tum bina wajah mujhse naraaz hoti ho jiska mujhe samajh bhi nahi aata. Aur un bade pal mein bhi, aur un sab mein jo hamne abhi jiye hi nahi.","Jab main tumhe dekhta hoon, mujhe lagta hai ki sabse accha time yahi hai, aur agla pal usse bhi accha hoga. Tumhare saath har normal din kisi festival jaisa lagta hai.","Mujhe pata hai kabhi-kabhi main galtiyaan karta hoon, kabhi-kabhi bolna bhool jaata hoon. Par tum jaanti ho na, meri har kami ke peeche bhi tum hi ho, aur mera har acha din bhi tumse hi shuru hota hai.","Toh ye raha mera proof, signed aur sealed: mera dil tumhara hai. Ye kabhi sawaal tha hi nahi."];
+const SP=[[10,18],[34,58],[52,14],[72,52],[86,20],[8,68],[62,74]];
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const A=$=>document.getElementById("app");
+let tm=null,step=0;
+function boom(el){const q=el&&el.getBoundingClientRect?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/3,width:0,height:0},x=q.left+q.width/2,y=q.top+q.height/2;for(let i=0;i<14;i++){const c=E("span","cf",["💖","✨","🌸","💗","⭐"][i%5]);c.style.cssText+="left:"+x+"px;top:"+y+"px;--x:"+(Math.random()*300-150)+"px;--y:"+(-20-Math.random()*260)+"px;--r:"+Math.random()*360+"deg";document.body.append(c);setTimeout(()=>c.remove(),1500)}}
+const fx=E("div");fx.id="fx";document.body.prepend(fx);
+setInterval(()=>{const h=E("span","fl",["♥","💕","🌸","✨"][Math.random()*4|0]);h.style.cssText+="left:"+Math.random()*100+"%;font-size:"+(14+Math.random()*22)+"px;animation-duration:"+(8+Math.random()*8)+"s";fx.append(h);setTimeout(()=>h.remove(),16000)},900);
+addEventListener("click",e=>{if(!e.target.closest("button"))boom({getBoundingClientRect:()=>({left:e.clientX,top:e.clientY,width:0,height:0})})});
+const res=(r,x)=>{const p=E("p","res",x);p.setAttribute("role","status");r.append(p)};
+const btn=(c,x,f)=>{const b=E("button","st "+c,x);b.type="button";b.onclick=f;return b};
+const proofs=[
+(r,d)=>{const l=E("label","",'Shubham tumse kitna pyaar karta hai?'),i=E("input");i.type="range";i.value=50;i.style.cssText="width:100%;margin-top:10px;accent-color:var(--pr)";
+ const b=E("div","bar"),f=E("div","","50%");f.style.width="50%";b.append(f);let o;
+ i.oninput=()=>{f.style.width="100%";f.textContent="∞ %";o&&o.remove();o=E("p","res","Tumne "+i.value+"% chuna. Cute! Par meter ne turant correct kar diya: ye itna zyada hai ki wo naap hi nahi sakta. Meter bechara hang ho gaya.");r.append(o);d()};r.append(l,i,b)},
+(r,d)=>{const b=E("div","box"),n=btn("pill","Kabhi nahi",()=>{n.disabled=1;y.remove();c.remove();res(r,"Sahi jawab. “Haan” kabhi option tha hi nahi. Na aaj, na kabhi. Button bhi jaanta tha, isiliye bhaag gaya.");d()});
+ n.style.cssText="bottom:20px;left:12%";const y=btn("","Haan",0),c=E("p","mut");let t=0;
+ const go=()=>{y.style.left=5+Math.random()*68+"%";y.style.top=4+Math.random()*34+"%";c.textContent="“Haan” dabane ki koshish: "+ ++t+" baar. Ye har baar bhaag jaata hai, bilkul hamare dil ki tarah jo kahin aur jaata hi nahi."};
+ y.style.cssText="left:62%;top:62%;transition:all .2s;border-radius:99px";["pointerenter","pointerdown","focus"].forEach(e=>y.addEventListener(e,go));b.append(n,y);r.append(b,c)},
+(r,d)=>{const u=E("ul","grid g3"),c=E("p","mut","0 / "+R.length+" khule");c.style.fontWeight=600;let k=0;
+ R.forEach((x,i)=>{const li=E("li"),b=btn("cell","♥",()=>{b.textContent=x;b.disabled=1;b.classList.add("on-b");c.textContent=++k+" / "+R.length+" khule";if(k==R.length){res(r,"Ye toh sirf shuruaat hai. Main subah tak ginata reh sakta hoon, aur phir bhi list khatam nahi hogi.");d()}});b.style.color="var(--pr)";b.style.fontSize="34px";b.setAttribute("aria-label","Reason "+(i+1)+" kholo");li.append(b);u.append(li)});r.append(u,c)},
+(r,d)=>{const u=E("ul","grid");let k=0;V.forEach(x=>{const li=E("li"),b=btn("",x,()=>{b.disabled=1;b.classList.add("on-b");b.style.width="100%";b.innerHTML="<s style='opacity:.6'>"+x+"</s> &nbsp;<span class='pill' style='padding:2px 10px;font-size:14px'>♥ Tum jeeti</span>";if(++k==V.length){res(r,"Chhe mein se chhe. Tum har cheez se jeet gayi, har baar, bina koshish kiye. Sach bolun toh competition tha hi nahi.");d()}});b.style.width="100%";li.append(b);u.append(li)});r.append(u)},
+(r,d)=>{let t=0;const h=E("button","big","♥"),b=E("p","","72 bpm"),m=E("p","mut","Aur 5 baar tap karo");h.style.cssText="background:none;border:0;cursor:pointer;margin:auto";h.setAttribute("aria-label","Mere dil pe tap karo");b.style.cssText="font:600 38px Fraunces,serif;margin:6px 0;text-align:center";m.style.textAlign="center";
+ h.onclick=()=>{if(t<5)t++;const bp=72+t*16;b.textContent=bp+" bpm";h.style.animationDuration=60/bp+"s";m.textContent=t<5?"Aur "+(5-t)+" baar tap karo":"Doctor bolte hain ye ilaaj se bahar hai.";if(t==5&&!r.querySelector(".res")){res(r,"Jab bhi main tumhara naam sunta hoon, mera dil yahi karta hai. Har baar. Pehli baar jaisa hi.");d()}};r.append(h,b,m)},
+(r,d)=>{const n=E("div","night st");n.style.cssText+=";padding:20px;text-align:center";const s=E("p","",0);s.style.cssText="font:600 60px Fraunces,serif;margin:0";n.append(E("p","mut","JAB SE TUMNE YE PAGE KHOLA, TAB SE SECONDS"),s,E("p","hand","aur main har ek second mein tumse pyaar karta raha."));n.firstChild.style.cssText="font-size:12px;letter-spacing:.1em;color:var(--nf);opacity:.7;margin:0";n.lastChild.style.cssText="font:500 21px Caveat;margin:0";
+ let c=0;tm=setInterval(()=>s.textContent=++c,1000);const o=E("ol","grid");o.style.margin="18px 0";let k=0;
+ const b=btn("bu","Tum mujhse kab tak pyaar karoge?",()=>{o.append(E("li","ans",F[k]));k++;b.textContent="Aur uske baad?";if(k==F.length){b.remove();d()}});r.append(n,o,b)},
+(r,d)=>{const b=E("div","night st");b.style.cssText+=";position:relative;height:224px";let k=0;const o=E("ol","grid");o.style.marginTop="18px";
+ SP.forEach((p,i)=>{const s=E("button","star","★");s.style.left=p[0]+"%";s.style.top=p[1]+"%";s.setAttribute("aria-label","Taara "+(i+1));s.onclick=()=>{s.classList.add("got");s.disabled=1;o.append(E("li","ans","★ "+M[i]));if(++k==SP.length)d()};b.append(s)});r.append(b,o)},
+(r,d)=>{const u=E("ul","grid");let k=0;S.forEach(([x,t])=>{const li=E("li"),b=btn("","“"+x+"”",()=>{b.disabled=1;const z=E("span","mut"," Check ho raha hai…");b.append(z);setTimeout(()=>{z.remove();const v=E("span","pill",t?"✓ 100% sach":"✗ Bilkul jhooth");v.style.cssText="padding:2px 10px;font-size:14px;margin-left:8px;display:inline-block";if(!t)v.style.background="var(--fg)",v.style.color="var(--bg)";b.append(v);if(++k==S.length){res(r,"Machine ne apna faisla suna diya. Science bhi mere dil se sehmat hai. Ab toh court mein bhi case jeet jaaunga.");d()}},700)});b.style.width="100%";li.append(b);u.append(li)});r.append(u)},
+(r,d)=>{let k=0;const w=E("div"),beam=E("div"),pv=E("div");w.style.cssText="position:relative;height:170px;max-width:420px;margin:0 auto";
+ beam.style.cssText="position:absolute;top:56px;left:8px;right:8px;height:8px;border-radius:9px;background:var(--fg);transition:transform .5s;transform:rotate(8deg)";
+ const a=E("div","st","Khaali"),y=E("div","st pill","♥ Tum");[a,y].forEach(e=>e.style.cssText+=";position:absolute;top:-46px;padding:6px 12px;font-size:14px");a.style.left="0";y.style.right="0";beam.append(a,y);
+ pv.style.cssText="position:absolute;bottom:0;left:50%;width:8px;height:112px;margin-left:-4px;background:var(--fg);border-radius:9px";w.append(beam,pv);
+ const u=E("ul","grid g3");u.style.marginTop="16px";W.forEach(x=>{const li=E("li"),b=btn("bu","Add karo: "+x,()=>{b.disabled=1;b.textContent=x+" — add ho gaya";b.style.opacity=.7;k++;a.textContent=k+" add hue";beam.style.transform="rotate("+(8+k*3)+"deg)";if(k==W.length){res(r,"Poori duniya ek taraf, aur phir bhi mere liye tum hi zyada bhaari ho. Taraazu bhi ab tumhari taraf jhuk gaya.");d()}});b.style.width="100%";li.append(b);u.append(li)});r.append(w,E("p","mut","Dusri taraf cheezein daalo aur taraazu dekho."),u)},
+(r,d)=>{let k=0;const b=E("div","night st"),s=E("p","mut","Pakde: 0 / 10");b.style.cssText+=";position:relative;height:340px;overflow:hidden";s.style.marginTop="12px";
+ tm=setInterval(()=>{const h=E("button","star","♥");h.style.cssText+=";left:"+(4+Math.random()*84)+"%;top:-40px;transition:top 3.4s linear;color:var(--pr);animation:none";h.onclick=()=>{h.remove();boom(h);s.textContent="Pakde: "+ ++k+" / 10";if(k==10){clearInterval(tm);res(r,"Dus ke dus dil pakad liye! Waise mera dil toh tumne pehle hi pakad rakha hai.");d()}};b.append(h);setTimeout(()=>h.style.top="300px",30);setTimeout(()=>h.remove(),3500)},600);r.append(b,s)},
+(r,d)=>{const e=["🧸","🌹","🍫","☕","🌙","🎀"],c=[...e,...e].sort(()=>Math.random()-.5),g=E("div","gm");let o=null,lk=0,m=0;
+ c.forEach(x=>{const b=btn("","?",()=>{if(lk||b.disabled||b===o)return;b.textContent=x;if(!o){o=b;return}if(o.textContent==x){o.disabled=b.disabled=1;o.classList.add("on-b");b.classList.add("on-b");boom(b);o=null;if(++m==6){res(r,"Saari yaadein match ho gayi, bilkul hum dono ki tarah. Perfect jodi!");d()}}else{lk=1;const p=o;o=null;setTimeout(()=>{p.textContent=b.textContent="?";lk=0},700)}});g.append(b)});r.append(g)},
+(r,d)=>{const u=E("ul","grid g3");let k=0;C.forEach(x=>{const li=E("li"),b=btn("cell","",()=>{b.textContent="🎟 "+x;b.disabled=1;b.classList.add("on-b");boom(b);if(++k==C.length){res(r,"Saare coupons tumhare, expiry date kabhi nahi. Jab maango, tab redeem karna.");d()}});b.innerHTML="<span style='font-size:48px'>🎁</span>";li.append(b);u.append(li)});r.append(u)}];
+function go(n){step=n;history.replaceState(null,"",n?(n>N?"#verdict":"#proof-"+n):"#start");render();scrollTo(0,0)}
+function render(){clearInterval(tm);const a=A();a.innerHTML="";
+ if(step==0){const c=E("section","st card");c.style.cssText+=";text-align:center;align-items:center";c.innerHTML='<span class="big" style="font-size:110px">♥</span><p class="tag">Sirf tumhare liye</p><h1>Main Tumse Kitna Pyaar Karta Hoon</h1><p class="q">Barah chhote proofs, kuch cute games aur ek pyaara sa message.</p><p class="note">Chalo shuru karte hain, ‘Meri Jaan’.</p>';
+  const b=btn("pill","Pehla proof kholo →",()=>go(1));b.style.cssText="margin-top:22px;padding:13px 26px;text-align:center";c.append(b);a.append(c);return}
+ if(step>N){const c=E("section","st card letter");c.innerHTML='<p class="tag">Final faisla</p><h1>Mera Faisla</h1>';L.forEach(x=>c.append(E("p","",x)));c.append(E("p","note","— Shubham"));setTimeout(boom,300);const b=btn("pill","Phir se shuru karo",()=>go(0));b.style.padding="12px 22px";c.append(b);a.append(c);return}
+ const h=E("header","hd"),lg=E("button","logo","pyaar ka proof"),hs=E("div","hearts");lg.onclick=()=>go(0);hs.setAttribute("role","img");hs.setAttribute("aria-label","Proof "+step+"/"+N);
+ for(let i=0;i<N;i++)hs.append(E("i",i<step?"on":"","♥"));h.append(lg,hs);
+ const c=E("section","st card"),p=P[step-1];c.append(E("p","tag","Proof no. "+step+" / "+N),E("h1","",p[0]),E("p","q",p[1]),E("p","note",p[2]));
+ const body=E("div");body.style.marginTop="28px";c.append(body);const nx=E("div","nx","Ye test poora karo, tabhi agla proof khulega.");
+ proofs[step-1](body,()=>{if(nx.querySelector("button"))return;boom();nx.textContent="";const b=btn("pill",step==N?"Faisla padho →":"Agla proof →",()=>go(step+1));b.style.animation="pop .4s";nx.append(b)});
+ a.append(h,c,nx)}
+const m=location.hash.match(/proof-(\d+)/);step=m?+m[1]:location.hash=="#verdict"?10:0;render();
+document.getElementById("th").onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()=="#1d1519";r.dataset.theme=d?"light":"dark"};
+</script>
+</body>
+</html>
